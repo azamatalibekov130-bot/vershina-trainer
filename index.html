@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="ru" data-type="software" data-radius="round" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f5f7fb">
+<title>Вершина · Как устроен сайт</title>
+<link rel="icon" href="assets/logo.png">
+<script id="tg-js" defer src="https://telegram.org/js/telegram-web-app.js?65"></script>
+<style>@font-face{font-family:Manrope;src:url(assets/latin.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Manrope;src:url(assets/cyrillic.woff2) format('woff2');font-weight:200 800;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+:root{
+ color-scheme:light;--ink:#13233d;--text:#344860;--muted:#5d6f89;--paper:white;--bg:#f5f7fb;--line:#e0e6ef;--accent:#165bc6;--hot:#0e4eae;--tint:#eaf2ff;--green:#117556;--glow:#e5f7ee;--bad:#9f441b;--warn:#fff0e2;
+ --top:max(env(safe-area-inset-top,0px),var(--tg-content-safe-area-inset-top,0px));--bottom:max(env(safe-area-inset-bottom,0px),var(--tg-safe-area-inset-bottom,0px));--gut:32px;--r:21px;
+}
+:root[data-mode=dark]{color-scheme:dark;--ink:#eef4ff;--text:#cdd9ed;--muted:#a4b4cd;--paper:#182236;--bg:#101827;--line:#2c3b53;--accent:#89baff;--hot:#b0ceff;--tint:#20395f;--green:#84e8bb;--glow:#123e36;--bad:#ffcba8;--warn:#4c2d20}
+*{box-sizing:border-box}
+body,html{margin:0;padding:0}
+body{background:var(--bg);font:500 16px/1.55 Manrope,Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit;accent-color:#185ccb}
+button{border:0;margin:0;cursor:pointer;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:9px;-webkit-tap-highlight-color:transparent;transition:background-color .16s,color .16s,transform .16s,border-color .16s;touch-action:manipulation}
+button:active:not(:disabled){transform:scale(.983);transition-duration:90ms}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid #55a0ff;outline-offset:3px}
+main:focus{outline:0}
+img,.ico{display:block;flex:none}
+.ico{vertical-align:middle}
+.play{fill:currentColor;stroke-width:2.4}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,strong,b{font-weight:780;line-height:1.22}
+h1{font-size:clamp(31px,3vw,40px);letter-spacing:-.038em;text-wrap:balance}
+h2{font-size:24px;letter-spacing:-.036em}
+h3{font-size:18px;letter-spacing:-.022em}
+p,li{color:var(--text);line-height:1.64}
+p{margin-top:10px}
+small,.muted,.fineprint,.eyeline{color:var(--muted)}
+small,.fineprint,.eyeline{font-size:14px;font-weight:580}
+.skip{position:fixed;top:-80px;left:20px;padding:12px;background:var(--paper);color:var(--accent);z-index:20}
+.skip:focus{top:4px}
+.wrap{width:min(1112px,100% - 2 * var(--gut));margin-inline:auto}
+header{background:var(--paper);padding-top:var(--top);border-bottom:1px solid var(--line)}
+#top,.brand,nav,.tools,.meta,.meter,.sectiontitle,.lineback,.pills,.foot,.actions,.modhead,.filterline,.check,.kicker,.asker,.fineprint{display:flex;align-items:center}
+#top{height:78px;justify-content:space-between;gap:25px}
+.brand{font-size:23px;font-weight:800;letter-spacing:-.052em;gap:11px}
+.brand img{width:40px;height:40px}
+.tools{gap:8px}
+.icon-btn{width:43px;height:43px;border-radius:50%;color:var(--text);position:relative;flex:none}
+.tools .icon-btn{background:var(--bg)}
+.icon-btn.has:before{content:"";position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:100%;background:#e9563a;border:2px solid var(--bg)}
+.icon-btn.selected{color:var(--accent);background:var(--tint)}
+.selected .bookmark{fill:currentColor}
+nav{height:100%;gap:clamp(18px,2.7vw,40px)}
+.nav-btn{height:100%;position:relative;font-size:15px;font-weight:690;letter-spacing:-.01em;color:var(--muted);gap:8px}
+.nav-btn[aria-current]{color:var(--accent)}
+.nav-btn[aria-current]:after{content:"";background:currentColor;height:3px;position:absolute;bottom:-1px;left:0;right:0;border-radius:3px 3px 0 0}
+main{padding:30px 0 calc(55px + var(--bottom))}
+.cover{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;background:#073e91;min-height:clamp(308px,27vw,352px);display:flex;align-items:center;color:#fff}
+.peaks{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:73% 16%;z-index:-1}
+.covertext{padding:38px 5%;width:100%}
+.cover h1{font-size:clamp(40px,4.1vw,55px);font-weight:780;line-height:1.065;letter-spacing:-.034em}
+.meta{gap:9px;font-size:15px;font-weight:610;color:#f3f8ff;margin:20px 0 29px}
+i{display:inline-block;vertical-align:middle;border-radius:100%;width:4px;height:4px;background:currentColor;opacity:.68;margin:0 5px}
+.btn{padding:13px 23px;min-height:50px;background:#195fc8;color:white;border-radius:14px;font-weight:740;font-size:16px;line-height:1.35;letter-spacing:-.01em}
+.btn.secondary{background:var(--tint);color:var(--accent)}
+.btn.start{color:#104da7;background:#fff;min-width:189px;gap:11px;min-height:53px;border-radius:15px}
+.columns{display:grid;grid-template-columns:minmax(0,1.91fr) minmax(310px,1fr);gap:32px;margin-top:31px}
+.sectiontitle{justify-content:space-between;gap:16px;min-height:36px;margin-bottom:17px}
+.meter{gap:13px;font-weight:680;color:var(--muted);font-size:14px;white-space:nowrap}
+.track{width:100%;height:7px;border-radius:16px;background:var(--line);overflow:hidden}
+.track b{display:block;height:100%;background:var(--accent);border-radius:inherit}
+.meter .track{width:98px;background:color-mix(in srgb,var(--muted) 18%,transparent)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r)}
+.list{overflow:hidden;padding:0 22px}
+.row,.dictrow{position:relative;display:flex;width:100%;align-items:center;gap:18px;text-align:left;justify-content:start}
+.row+.row,.dictrow+.dictrow{border-top:1px solid var(--line)}
+.row{min-height:92px;padding:17px 0}
+.tile,.end,.mini-link>span:first-child{display:grid;place-items:center;flex:none}
+.tile{border-radius:15px;width:50px;height:50px}
+.t0,.t6{background:#e6efff;color:#205fcf}
+.t1,.t4{background:#e1f6f0;color:#0b836a}
+.t2,.t7{background:#fff0da;color:#bc6709}
+.t3,.t5{background:#e5f4ff;color:#06789e}
+.t4{background:#ffeae5;color:#c45234}
+.t5{background:#e7f3e7;color:#37804f}
+[data-mode=dark] .tile{background:var(--tint);color:var(--accent)}
+.rowtext{display:flex;flex-direction:column;gap:6px;flex:1}
+.rowtext strong,.definition strong{font-size:17px;letter-spacing:-.019em;font-weight:740;line-height:1.34}
+.rowtext small{font-size:13px;line-height:1.42}
+.rowtext i{width:3px;height:3px}
+.end{color:var(--muted);width:35px;height:35px;border-radius:50%}
+.end.now{background:var(--accent);color:var(--paper)}
+.end.now .ico{margin-left:2px}
+.end.done{background:var(--glow);color:var(--green)}
+.end.done svg{stroke-width:2.6}
+.fineprint{gap:8px;margin:18px 0;font-size:13px;justify-content:center}
+.feature{display:flex;align-items:start;flex-direction:column;gap:8px;isolation:isolate;position:relative;overflow:hidden;width:100%;min-height:203px;border-radius:var(--r);padding:24px 26px;margin-bottom:18px;text-align:left;color:#152541}
+.feature.warm{background:#ffeed0}
+.feature.sky{background:#e0edff}
+.feature img{position:absolute;z-index:-1;width:52%;bottom:-3%;right:-5%;transition:transform .4s}
+.sky img{bottom:10%;right:1%;width:46%}
+.feature strong{font-size:clamp(21px,2vw,25px);line-height:1.18;letter-spacing:-.038em}
+.feature .eyeline{color:#735533;font-size:14px;font-weight:650}
+.sky .eyeline{color:#315884}
+.action{display:flex;align-items:center;gap:9px;margin-top:22px;font-weight:770;font-size:15px}
+.action svg,.link svg{transition:transform .16s}
+.mini-link{display:flex;width:100%;text-align:left;gap:14px;padding:21px 23px}
+.mini-link>span:first-child{color:var(--accent);background:var(--tint);border-radius:12px;width:44px;height:44px}
+.mini-link>svg{color:var(--muted)}
+.reading{max-width:720px;margin:0 auto}
+.page-title{margin:12px 0 24px}
+.page-title p{font-size:17px}
+.link{color:var(--accent);font-size:15px;font-weight:720;min-height:42px;line-height:1.45;text-align:left}
+.lineback,.modhead,.foot,.filterline{justify-content:space-between;gap:8px}
+.lineback{margin:0 0 14px}
+.paper,.drill{padding:clamp(23px,4vw,40px)}
+.kicker,.asker{color:var(--accent);font-size:14px;font-weight:740;gap:6px}
+.segments{display:flex;gap:5px;margin:13px 0 26px}
+.segments b{height:5px;flex:1;border-radius:10px;background:var(--line)}
+.segments b.filled{background:var(--accent)}
+.paper h1{font-size:clamp(28px,3.1vw,36px)}
+.paper h1+p{font-size:17px;margin-top:15px}
+.capture{position:relative;display:block;overflow:hidden;width:100%;margin:22px 0;border:1px solid var(--line);border-radius:14px;background:white;cursor:zoom-in}
+.capture img{width:100%}
+.capture span{position:absolute;display:grid;place-items:center;right:8px;bottom:8px;width:34px;height:34px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.chunk,.example,.quote,.related,.summary h2,.follow,.feedback{margin-top:25px}
+.chunk p{margin-top:6px}
+.example,.quote,.feedback,.empty{padding:22px;border-radius:16px;background:var(--bg)}
+.pills,.actions{flex-wrap:wrap;gap:8px}
+.pills{margin-top:14px}
+.pill{background:var(--paper);border:1px solid var(--line);color:var(--text);border-radius:12px;font-size:14px;font-weight:675;min-height:41px;padding:8px 14px}
+.pill[aria-pressed=true]{background:#165bc6;color:white;border-color:transparent}
+#tabcopy{margin-top:16px}
+.foot{display:flex;margin-top:30px;flex-wrap:wrap}
+.foot:empty{display:none}
+.foot .btn{margin-left:auto}
+.quote{background:var(--tint)}
+.quote h3{display:flex;align-items:center;gap:9px;color:var(--accent);font-size:16px}
+.quote p{color:var(--ink);font-size:17px;line-height:1.6;font-weight:575}
+details{margin-top:19px;border:1px solid var(--line);border-radius:14px}
+summary{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer;padding:16px 18px;font-weight:710;line-height:1.4}
+summary::-webkit-details-marker{display:none}
+summary svg:last-child{margin-left:auto}
+details[open] summary svg:last-child{transform:rotate(180deg)}
+details>div{padding:0 18px 18px;color:var(--text);overflow-wrap:anywhere}
+pre{font:14px/1.5 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);color:var(--ink);border-radius:8px;padding:12px}
+.check{gap:10px;cursor:pointer;font-size:15px;line-height:1.42;padding:13px 0}
+.check:first-of-type{margin-top:8px}
+.check+.check{border-top:1px solid var(--line)}
+.check small{margin-left:auto}
+.check input{width:20px;height:20px;flex:none;margin:0}
+.switch{font-size:14px}
+.receipt{font-size:15px;color:var(--green);background:var(--glow);border-radius:10px;padding:14px;margin-top:5px}
+.receipt.no{color:var(--bad);background:var(--warn)}
+.receipt b{display:block;margin-bottom:5px}
+.paper h1.question{font-size:clamp(24px,2.6vw,31px);line-height:1.3;letter-spacing:-.03em}
+.answers{display:grid;gap:12px;margin-top:26px}
+.answer{border:1px solid var(--line);width:100%;justify-content:flex-start;text-align:left;gap:14px;padding:16px 18px;border-radius:14px;font-weight:620;line-height:1.42}
+.answer span{width:32px;height:32px;display:grid;place-items:center;background:var(--bg);border-radius:10px;flex:none;font-size:15px;font-weight:700}
+.correct{background:var(--glow);border-color:var(--green);color:var(--green)}
+.wrong{background:var(--warn);border-color:var(--bad);color:var(--bad)}
+.victory,.empty{text-align:center}
+.victory img{width:138px;margin:0 auto 22px;max-height:152px;object-fit:contain}
+.drill{padding:25px;margin-bottom:32px}
+.drill h2,.block h2,.summary h2{font-size:21px}
+.drill .sectiontitle{margin:0 0 12px;font-weight:700}
+.actions{margin-top:22px;gap:12px}
+.actions .btn{flex:auto}
+.rehearsal .track{margin-top:14px}
+.asker{margin:30px 0 12px;gap:9px}
+.rehearsal>.btn{margin-top:24px}
+.follow{font-size:21px;line-height:1.4}
+.sourceline{margin:16px 0 28px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+div.search{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:0 18px;color:var(--muted)}
+.search input,.filterline select{min-width:0;border:0;background:transparent}
+.search input{font-size:16px;width:100%;height:54px;outline:none;color:var(--ink)}
+.search:focus-within{border-color:var(--accent)}
+.filterline{margin:12px 0;color:var(--muted);font-size:14px;font-weight:680}
+.filterline select{max-width:74%;min-height:43px;cursor:pointer;color:var(--accent);text-overflow:ellipsis}
+.filterline option{background:var(--paper);color:var(--ink)}
+.definition{align-items:start;justify-content:center;flex:1;flex-direction:column;text-align:left;padding:19px 0;gap:6px}
+.definition small{display:inline-block;font-size:13px}
+.definition span:first-child{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.definition span+span{font-size:15px;line-height:1.52;color:var(--text)}
+.empty{padding:47px 20px;background:var(--paper)}
+.empty h2{margin-top:15px}
+.empty .btn{margin-top:25px}
+.empty svg{margin:auto;color:var(--accent)}
+.block+.block{margin-top:28px}
+.block h2{margin-bottom:14px}
+.summary>.quote{margin-top:0}
+.topiclink{min-height:30px;font-size:18px}
+ol{padding-left:22px}
+li{padding-left:4px;margin:10px 0}
+li::marker{color:var(--accent);font-weight:760}
+body:has(dialog[open]){overflow:hidden}
+dialog{border:0;background:var(--paper);color:var(--ink);width:min(510px,94%);border-radius:22px;padding:26px;max-height:87dvh}
+dialog::backdrop{background:rgba(6,20,44,.56)}
+.modhead{margin-bottom:15px}
+.modhead>:first-child{margin-right:auto}
+.say{margin:8px 0;color:var(--muted);font-size:15px}
+.termgo,dialog>.btn{margin-top:22px}
+.photo{width:fit-content;max-width:96%;padding:18px}
+.photo h2{font-size:17px}
+.pan{overflow:auto;max-height:65dvh}
+.zoom{display:block;width:100%;cursor:zoom-in}
+.zoom img{width:100%}
+.zoom.enlarge{width:max-content;min-width:145%;cursor:zoom-out}
+#notice{position:fixed;left:50%;bottom:calc(30px + var(--bottom));z-index:15;transform:translate(-50%,6px);opacity:0;border-radius:13px;padding:11px 18px;background:var(--ink);color:var(--paper);width:max-content;max-width:92%;font-size:14px;transition:.15s;pointer-events:none}
+#notice.on{opacity:1;transform:translate(-50%,0)}
+@media(hover:hover) and (pointer:fine){
+ .btn:not(:disabled):hover{background:#0a49a8;transform:translateY(-1px)}
+ .btn.start:hover{background:#ebf3ff}
+ .btn.secondary:hover,.icon-btn:hover,.pill:not([aria-pressed=true]):hover{background:var(--tint);color:var(--hot)}
+ .link:hover,.nav-btn:hover,.row:hover strong,.definition:hover strong,.mini-link:hover strong{color:var(--hot)}
+ .feature:hover,.mini-link:hover{transform:translateY(-2px)}
+ .feature:hover img{transform:scale(1.03)}
+ .feature:hover .action svg,.link:hover .chevron-right,.row:hover .chevron-right{transform:translateX(3px)}
+ .answer:not(:disabled):hover{background:var(--tint);border-color:var(--accent)}
+}
+@media(max-width:980px){
+ :root{--gut:24px}
+ .columns{gap:21px;grid-template-columns:minmax(0,1fr) 295px}
+ .feature{padding:22px;min-height:186px}
+ .row,.dictrow{gap:13px}
+ .list{padding:0 16px}
+ .meter .track{width:56px}
+ .brand{font-size:21px;gap:8px}
+ .brand img{width:36px;height:36px}
+ .nav-btn{font-size:14px;gap:6px}
+ #top{gap:14px}
+ .tools{gap:3px}
+ .sectiontitle h2{font-size:22px}
+ .covertext{padding-left:4%}
+}
+@media(max-width:855px){
+ :root{--r:18px}
+ #top{height:66px}
+ nav{position:fixed;z-index:10;background:var(--paper);height:auto;border-top:1px solid var(--line);bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:6px 5px calc(6px + var(--bottom))}
+ .nav-btn{font-size:12px;font-weight:710;flex-direction:column;gap:4px;height:54px}
+ .nav-btn .ico{width:22px;height:22px}
+ .nav-btn[aria-current]:after{display:none}
+ .columns{display:flex;flex-direction:column;gap:6px;margin-top:22px}
+ .meter .track{width:85px}
+ main{padding:20px 0 calc(96px + var(--bottom))}
+ html{scroll-padding-bottom:calc(85px + var(--bottom))}
+ #notice{bottom:calc(85px + var(--bottom))}
+ aside{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+ aside .sectiontitle,aside .mini-link{grid-column:1/-1}
+ .sectiontitle{margin-bottom:13px}
+ .cover{min-height:277px;border-radius:21px}
+ .cover h1{font-size:38px}
+ .meta{margin:17px 0 24px}
+ .peaks{object-position:67% 20%}
+ .row{min-height:83px}
+ .tools{gap:7px}
+ .tools .icon-btn{height:40px;width:40px}
+}
+@media(max-width:610px){
+ :root{--gut:16px}
+ #top{height:64px}
+ .brand{font-size:21px;gap:9px}
+ .brand img{width:35px;height:35px}
+ main{padding-top:16px}
+ .cover{min-height:230px;border-radius:19px;align-items:stretch}
+ .peaks{object-position:73% 0}
+ .covertext{padding:25px 21px;display:flex;align-items:flex-start;flex-direction:column;justify-content:center;background:linear-gradient(95deg,#043c94db 0%,#043c94bf 48%,#073f98a6 65%,transparent 81%)}
+ .cover h1{font-size:clamp(27px,7.25vw,37px);line-height:1.11;letter-spacing:-.035em}
+ .meta{font-size:13px;gap:6px;margin:14px 0 25px}
+ .meta i{margin:0 3px;width:3px;height:3px}
+ .meta .ico{width:15px;height:15px}
+ .btn.start{font-size:15px;min-height:46px;min-width:0;padding:11px 19px;gap:8px;border-radius:13px}
+ .sectiontitle{gap:10px;min-height:31px}
+ .sectiontitle h2,h2{font-size:21px}
+ .meter{gap:8px;font-size:13px}
+ .meter .track{width:54px;height:6px}
+ .tile{width:43px;height:43px;border-radius:13px}
+ .tile svg{width:21px;height:21px}
+ .rowtext{gap:5px}
+ .rowtext strong{font-size:15px}
+ .rowtext small{font-size:12px}
+ .list{padding:0 14px}
+ .row{min-height:78px;padding:14px 0;gap:12px}
+ .end{width:30px;height:30px}
+ .end.now svg{width:13px;height:13px}
+ .row .end:not(.now,.done){width:22px}
+ aside{display:block}
+ .feature{min-height:180px;margin-bottom:14px}
+ .feature strong{font-size:23px}
+ .feature img{max-width:180px;right:0}
+ .feature.sky img{max-width:155px;right:6%}
+ .paper,.drill{padding:21px 18px}
+ .page-title{margin:8px 0 20px}
+ .page-title p,.paper h1+p,.quote p{font-size:16px}
+ .lineback{margin:-4px 0 9px}
+ .pills{gap:7px}
+ .pill{font-size:14px;padding:8px 11px}
+ .example,.quote,.feedback{padding:16px}
+ .foot{gap:10px;margin-top:23px}
+ .foot .btn{flex:1;padding:12px 13px}
+ .foot .link{padding-right:4px}
+ .btn{font-size:15px}
+ .rehearsal>.btn,dialog>.btn{width:100%}
+ .kicker{font-size:13px}
+ .segments{margin-bottom:22px}
+ .answer{padding:15px 13px;gap:11px;font-size:15px}
+ .answer span{width:28px;height:28px}
+ .definition strong{font-size:16px}
+ .definition span+span{font-size:14px}
+ .dictrow{gap:7px}
+ .dictrow .icon-btn{margin-right:-6px}
+ .drill h2,.block h2{font-size:18px}
+ .drill .sectiontitle{font-size:14px}
+ .sectiontitle .link{font-size:13px;gap:5px}
+ dialog{padding:20px}
+ dialog:not(.photo){margin:auto auto 0;width:100%;max-width:100%;padding-bottom:calc(24px + var(--bottom));border-radius:21px 21px 0 0}
+ .photo{padding:12px}
+}
+@media(max-width:385px){
+ :root{--gut:12px}
+ .cover{min-height:213px}
+ .covertext{padding:22px 17px}
+ .cover h1{font-size:25px}
+ .sectiontitle h2{font-size:19px}
+ .meter .track{width:40px}
+ .list{padding:0 11px}
+ .tile{width:38px;height:38px;border-radius:11px}
+ .row{gap:9px}
+ .nav-btn{font-size:11px}
+ .paper,.drill{padding:18px 15px}
+ .paper h1{font-size:24px}
+ .foot .link{font-size:14px}
+ .foot .btn{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+</style>
+</head>
+<body>
+<a href="#content" class="skip">К содержанию</a>
+<header><div id="top" class="wrap"></div></header>
+<main class="wrap" id="content" tabindex="-1"></main>
+<div role="status" id="notice"></div>
+<dialog id="overlay" aria-labelledby="caption"></dialog>
+<noscript>Для работы тренажёра включи JavaScript в браузере.</noscript>
+<script>(()=>{'use strict';
+const files={"logo":"assets/logo.png","mountain":"assets/mountain.webp","plane":"assets/print-3.webp","reader":"assets/olympiad-reader.webp","cup":"assets/subject-0.webp","gondola":"assets/gondola.webp","site":"assets/site.jpg","search":"assets/search.jpg","subjects":"assets/subjects.jpg"};
+const icons={"layers":"\u003cpath d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" />\n  \u003cpath d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" />\n  \u003cpath d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" />","panels-top-left":"\u003crect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" />\n  \u003cpath d=\"M3 9h18\" />\n  \u003cpath d=\"M9 21V9\" />","server":"\u003crect width=\"20\" height=\"8\" x=\"2\" y=\"2\" rx=\"2\" ry=\"2\" />\n  \u003crect width=\"20\" height=\"8\" x=\"2\" y=\"14\" rx=\"2\" ry=\"2\" />\n  \u003cline x1=\"6\" x2=\"6.01\" y1=\"6\" y2=\"6\" />\n  \u003cline x1=\"6\" x2=\"6.01\" y1=\"18\" y2=\"18\" />","database":"\u003cellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\" />\n  \u003cpath d=\"M3 5v14a9 3 0 0 0 18 0V5\" />\n  \u003cpath d=\"M3 12a9 3 0 0 0 18 0\" />","clipboard-check":"\u003crect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" />\n  \u003cpath d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" />\n  \u003cpath d=\"m9 14 2 2 4-4\" />","shield-check":"\u003cpath d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />\n  \u003cpath d=\"m9 12 2 2 4-4\" />","file-spreadsheet":"\u003cpath d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" />\n  \u003cpath d=\"M14 2v5a1 1 0 0 0 1 1h5\" />\n  \u003cpath d=\"M8 13h2\" />\n  \u003cpath d=\"M14 13h2\" />\n  \u003cpath d=\"M8 17h2\" />\n  \u003cpath d=\"M14 17h2\" />","rocket":"\u003cpath d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\" />\n  \u003cpath d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09\" />\n  \u003cpath d=\"M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z\" />\n  \u003cpath d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05\" />","book-open":"\u003cpath d=\"M12 5v16\" />\n  \u003cpath d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" />","messages-square":"\u003cpath d=\"M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z\" />\n  \u003cpath d=\"M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1\" />","book-a":"\u003cpath d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\" />\n  \u003cpath d=\"m8 13 4-7 4 7\" />\n  \u003cpath d=\"M9.1 11h5.7\" />","notebook-tabs":"\u003cpath d=\"M2 6h4\" />\n  \u003cpath d=\"M2 10h4\" />\n  \u003cpath d=\"M2 14h4\" />\n  \u003cpath d=\"M2 18h4\" />\n  \u003crect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" />\n  \u003cpath d=\"M15 2v20\" />\n  \u003cpath d=\"M15 7h5\" />\n  \u003cpath d=\"M15 12h5\" />\n  \u003cpath d=\"M15 17h5\" />","play":"\u003cpath d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" />","check":"\u003cpath d=\"M20 6 9 17l-5-5\" />","chevron-right":"\u003cpath d=\"m9 18 6-6-6-6\" />","hard-drive":"\u003cpath d=\"M10 16h.01\" />\n  \u003cpath d=\"M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\" />\n  \u003cpath d=\"M21.946 12.013H2.054\" />\n  \u003cpath d=\"M6 16h.01\" />","arrow-right":"\u003cpath d=\"M5 12h14\" />\n  \u003cpath d=\"m12 5 7 7-7 7\" />","arrow-left":"\u003cpath d=\"m12 19-7-7 7-7\" />\n  \u003cpath d=\"M19 12H5\" />","bookmark":"\u003cpath d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\" />","moon":"\u003cpath d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />","sun":"\u003ccircle cx=\"12\" cy=\"12\" r=\"4\" />\n  \u003cpath d=\"M12 2v2\" />\n  \u003cpath d=\"M12 20v2\" />\n  \u003cpath d=\"m4.93 4.93 1.41 1.41\" />\n  \u003cpath d=\"m17.66 17.66 1.41 1.41\" />\n  \u003cpath d=\"M2 12h2\" />\n  \u003cpath d=\"M20 12h2\" />\n  \u003cpath d=\"m6.34 17.66-1.41 1.41\" />\n  \u003cpath d=\"m19.07 4.93-1.41 1.41\" />","clock":"\u003ccircle cx=\"12\" cy=\"12\" r=\"10\" />\n  \u003cpath d=\"M12 6v6l4 2\" />","maximize-2":"\u003cpath d=\"M15 3h6v6\" />\n  \u003cpath d=\"m21 3-7 7\" />\n  \u003cpath d=\"m3 21 7-7\" />\n  \u003cpath d=\"M9 21H3v-6\" />","code-xml":"\u003cpath d=\"m18 16 4-4-4-4\" />\n  \u003cpath d=\"m6 8-4 4 4 4\" />\n  \u003cpath d=\"m14.5 4-5 16\" />","chevron-down":"\u003cpath d=\"m6 9 6 6 6-6\" />","message-circle":"\u003cpath d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\" />","rotate-ccw":"\u003cpath d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />\n  \u003cpath d=\"M3 3v5h5\" />","x":"\u003cpath d=\"M18 6 6 18\" />\n  \u003cpath d=\"m6 6 12 12\" />","search":"\u003cpath d=\"m21 21-4.34-4.34\" />\n  \u003ccircle cx=\"11\" cy=\"11\" r=\"8\" />","shuffle":"\u003cpath d=\"m18 14 4 4-4 4\" />\n  \u003cpath d=\"m18 2 4 4-4 4\" />\n  \u003cpath d=\"M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22\" />\n  \u003cpath d=\"M2 6h1.972a4 4 0 0 1 3.6 2.2\" />\n  \u003cpath d=\"M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45\" />"};
+const terms=[{"term":"Интерфейс","say":"","plain":"Всё, что человек видит на экране и использует для работы с сайтом.","example":"Карточка олимпиады, список предметов и кнопка подачи заявки — части интерфейса «Вершины».","topic":1},{"term":"Роль","say":"","plain":"Роль определяет, какие действия изначально доступны человеку на сайте.","example":"В «Вершине» есть шесть ролей — ученик, родитель, педагог, эксперт, координатор и администратор. Сотрудникам можно отдельно настроить права.","topic":1},{"term":"Стек","say":"","plain":"Набор технологий, с помощью которых работает сайт.","example":"В «Вершине» экраны собраны на React, сервер работает на Node.js, данные хранятся в SQLite.","topic":1},{"term":"Браузер","say":"","plain":"Программа для открытия сайтов, например Chrome или Safari.","example":"Если гость добавит программу в «Избранное», закладка останется в этом браузере. После входа её можно перенести в профиль.","topic":2},{"term":"Фронтенд","say":"","plain":"Часть сайта, которая работает в браузере, показывает страницы и реагирует на действия человека.","example":"Когда гость вводит «ВсОШ физика», фронтенд ищет совпадения в загруженном каталоге и показывает подходящие программы.","topic":2},{"term":"HTML","say":"эйч-ти-эм-эль","plain":"Язык разметки, который описывает устройство страницы и назначение её элементов.","example":"Браузер получает основу страницы из файла index.html. В нём указано, где появится приложение и какие стили нужно загрузить.","topic":2},{"term":"CSS","say":"си-эс-эс","plain":"Правила, которые задают цвет, размер и расположение элементов страницы.","example":"В «Вершине» у формы записи есть свой файл стилей enrollment.css. В нём можно менять оформление формы, не затрагивая правила приёма.","topic":2},{"term":"JavaScript","say":"джаваскрипт","plain":"Язык программирования, на котором можно описать поведение сайта и работу сервера.","example":"В поиске «Вершины» код на JavaScript заменяет заглавные буквы на строчные и «ё» на «е». Поэтому «Физика» и «физика» дают одинаковые результаты.","topic":2},{"term":"React","say":"риэкт","plain":"Библиотека JavaScript, которая помогает собирать экран из отдельных частей и обновлять их при изменении данных.","example":"Когда ученик меняет выбор предметов, React обновляет форму без перезагрузки всей страницы.","topic":2},{"term":"Компонент","say":"","plain":"Самостоятельная часть интерфейса со своим видом и поведением.","example":"За выбор предметов олимпиады отвечает компонент SubjectChoice. В нём ученик видит список предметов и отмечает нужные.","topic":2},{"term":"Фильтр","say":"","plain":"Условие, по которому сайт оставляет в списке только подходящие варианты.","example":"В подборе программ можно выбрать класс и направление. Фильтр открытой регистрации дополнительно учитывает наличие мест.","topic":2},{"term":"Сборка","say":"","plain":"Подготовка исходного кода и других материалов к запуску в браузере.","example":"В «Вершине» инструмент esbuild объединяет код интерфейса в файл app.js. Для обычного запуска демо этот файл уже готов.","topic":2},{"term":"Бэкенд","say":"","plain":"Часть сайта, которая на сервере выполняет правила работы с данными.","example":"При отправке заявки бэкенд заново проверяет сроки, класс участника и свободные места. Только после проверки он сохраняет заявку.","topic":3},{"term":"Сервер","say":"","plain":"Программа, которая принимает запросы и отправляет ответы, или компьютер, где она запущена.","example":"В демо «Вершины» сервер и браузер работают на одном компьютере. Сервер выдаёт браузеру страницу и доступные пользователю данные.","topic":3},{"term":"Node.js","say":"ноуд джей-эс","plain":"Программа, которая запускает код на JavaScript вне браузера.","example":"В «Вершине» Node.js 24 запускает файл server.mjs. В нём описано, как обрабатывать действия пользователей и обращаться к базе данных.","topic":3},{"term":"HTTP","say":"эйч-ти-ти-пи","plain":"Правила обмена запросами и ответами между браузером и сервером.","example":"В локальном демо браузер по HTTP запрашивает страницу, а затем получает данные для нужного кабинета.","topic":3},{"term":"API","say":"эй-пи-ай","plain":"Согласованный способ, по которому одна программа обращается к другой за данными или просит выполнить действие.","example":"По адресу /api интерфейс «Вершины» получает данные кабинета и отправляет заявки. Для чата есть отдельный адрес /api/chat.","topic":3},{"term":"JSON","say":"джейсон","plain":"Текстовый формат, в котором данные можно записать как набор полей со значениями.","example":"При подаче заявки браузер отправляет на сервер данные в формате JSON. Среди них есть номер мероприятия и список выбранных предметов.","topic":3},{"term":"Запрос","say":"","plain":"Одно обращение браузера к серверу за информацией или для выполнения действия.","example":"При отправке заявки браузер делает запрос с выбранными предметами. В ответ сервер возвращает номера созданных заявок или объяснение ошибки.","topic":3},{"term":"База данных","say":"","plain":"Организованное хранилище, где программа может находить, добавлять и изменять записи.","example":"Профили, заявки и загруженные файлы «Вершины» хранятся в базе. Поэтому закрытие вкладки не удаляет поданную заявку.","topic":4},{"term":"SQLite","say":"эс-кью-эл-лайт","plain":"Встроенная система для работы с базой данных, которой не нужен отдельный сервер базы.","example":"В «Вершине» для демонстрации используется файл demo.sqlite. У закрытого режима своя база private.sqlite.","topic":4},{"term":"SQL","say":"эс-кью-эл","plain":"Язык команд для поиска и изменения записей в таблицах базы данных.","example":"Сервер «Вершины» проверяет доступ к вложению. Затем с помощью SQL он находит нужный файл в таблице по его уникальному коду.","topic":4},{"term":"Резервная копия","say":"","plain":"Отдельно сохранённая копия данных, из которой их можно восстановить после сбоя.","example":"Для «Вершины» есть программа создания зашифрованного архива базы. Расписание копирования настраивают отдельно, а для восстановления нужен ключ.","topic":4},{"term":"Транзакция","say":"","plain":"Несколько изменений в базе, которые сохраняются все вместе или целиком отменяются при ошибке.","example":"Ученик отправил одну форму на два предмета. Если на втором закончились места, заявка на первый из этой отправки тоже не сохранится.","topic":5},{"term":"Валидация","say":"","plain":"Проверка того, что введённые данные подходят под заданные правила.","example":"При подаче заявки сервер проверяет, подходит ли класс участия для выбранного предмета и заполнены ли обязательные поля анкеты.","topic":5},{"term":"Статус заявки","say":"","plain":"Метка, которая показывает, на каком этапе находится заявка.","example":"Заявка может быть «На рассмотрении» или «Одобрена». Для зачисления в группу сотрудник выполняет отдельное действие.","topic":5},{"term":"Резерв","say":"","plain":"Список заявок, которые остаются в системе в ожидании места.","example":"Заявка со статусом «В резерве» не занимает место. При переводе в основной состав сервер снова проверит наличие мест.","topic":5},{"term":"Аутентификация","say":"","plain":"Проверка того, что человек действительно владеет учётной записью, в которую пытается войти.","example":"При входе в «Вершину» пользователь может подтвердить доступ к учётной записи паролем или одноразовым кодом.","topic":6},{"term":"Авторизация","say":"","plain":"Проверка того, что конкретному пользователю разрешено это действие.","example":"Координатор уже вошёл в кабинет. Прежде чем показать ему заявку, сервер проверяет его права и то, входит ли школа в его зону ответственности.","topic":6},{"term":"Сессия","say":"","plain":"Сеанс работы после входа, во время которого сайт узнаёт пользователя без повторного ввода пароля.","example":"В профиле «Вершины» можно увидеть активные сеансы и выйти из своего аккаунта на другом устройстве.","topic":6},{"term":"Cookie","say":"куки","plain":"Небольшая запись, которую браузер хранит для сайта и отправляет ему вместе с запросами.","example":"После входа сервер «Вершины» выдаёт браузеру случайный код сеанса в cookie. По нему сервер узнаёт, какой кабинет открыт.","topic":6},{"term":"Журнал действий","say":"","plain":"История событий, по которой можно узнать, кто и когда выполнил определённое действие.","example":"По журналу «Вершины» можно проверить, кто запросил выгрузку отчёта в Excel. Удалось ли сохранить файл на компьютер, журнал не показывает.","topic":6},{"term":"ExcelJS","say":"эксель джей-эс","plain":"Библиотека JavaScript для чтения и создания таблиц Excel.","example":"В «Вершине» ExcelJS работает в браузере. Она помогает выгрузить отчёт по заявкам и прочитать файл с баллами участников.","topic":7},{"term":"XLSX","say":"икс-эл-эс-икс","plain":"Формат файлов электронных таблиц, которые можно открыть в Excel.","example":"Сотрудник выбирает нужные столбцы в отчёте «Вершины» и скачивает таблицу в формате XLSX.","topic":7},{"term":"Шлюз","say":"","plain":"Служба-посредник, которая принимает сообщения от сайта и передаёт их дальше.","example":"Для отправки писем «Вершине» нужен почтовый шлюз центра. В демо код показывается на экране, письмо наружу не уходит.","topic":7},{"term":"Интеграция","say":"","plain":"Связь между программами, которая позволяет им обмениваться данными.","example":"В «Вершину» уже можно загрузить баллы из таблицы. Прямое подключение к Яндекс Контесту ещё предстоит настроить и проверить.","topic":7},{"term":"HTTPS","say":"эйч-ти-ти-пи-эс","plain":"Защищённый вариант HTTP, при котором передаваемые данные шифруются.","example":"Для запуска «Вершины» на сервере центра нужен HTTPS. Защиту соединения настраивают отдельно от самого приложения.","topic":8},{"term":"Хостинг","say":"","plain":"Услуга размещения сайта на компьютере, доступном пользователям по сети.","example":"Демо «Вершины» работает на одном компьютере. Для размещения сайта нужна среда, где можно запустить Node.js и хранить базу между перезапусками.","topic":8},{"term":"Домен","say":"","plain":"Имя сайта, по которому его можно найти в сети.","example":"Для локального показа «Вершины» домен не нужен. При размещении в сети центр сможет назначить сайту адрес на своём домене.","topic":8},{"term":"Деплой","say":"","plain":"Размещение и запуск версии сайта там, где с ней будут работать пользователи.","example":"Для закрытого запуска «Вершины» нужно отключить свободную смену ролей, настроить отдельную базу и проверить доступ. До приёма настоящих заявок нужны дополнительные испытания.","topic":8}];
+const practiceData=[{"topic":1,"q":"Можете за полминуты объяснить, для чего нужна «Вершина»?","answer":"На сайте центра семья находит программу и подаёт заявку через личный кабинет. Сотрудник видит эту заявку у себя, проверяет её и меняет статус. Ученик потом открывает свой кабинет и видит решение.","follow":"А как показать, что это одна и та же заявка?","detail":"После отправки запомним номер. В демоверсии сменим роль на координатора нужной школы и найдём этот номер в разделе «Все заявки».","source":"README.md, src/app.jsx"},{"topic":1,"q":"Придётся дважды вводить программу для сайта и для кабинета?","answer":"Достаточно создать одну карточку в разделе «Мероприятия». После публикации обычная ученическая программа появится и на сайте центра, и в каталоге кабинета.","follow":"А если описание уже готово, но принимать заявки пока рано?","detail":"Можно опубликовать карточку сейчас, а дату открытия приёма поставить на будущее. Семья сможет прочитать условия заранее.","source":"server.mjs, src/model.mjs"},{"topic":2,"q":"На чём написана та часть сайта, которую я вижу?","answer":"В браузере работает код на JavaScript. Для экранов используется React — библиотека, с которой удобно собирать страницу из отдельных частей, например карточек программ и формы записи.","follow":"Где это видно в работе?","detail":"Выберите класс в каталоге. Браузер отберёт подходящие программы из уже полученного списка, а React обновит карточки без перезагрузки страницы.","source":"src/Showcase.jsx, src/app.jsx"},{"topic":2,"q":"Ученик помнит только название предмета. Как ему найти олимпиаду?","answer":"В поиске на сайте можно ввести «ВсОШ физика». Поиск понимает сокращение названия олимпиады и проверяет список её предметов.","follow":"Физика сразу окажется в заявке?","detail":"Если предмет определён однозначно и доступен, форма подскажет его после входа. Ученик сам отмечает предмет и подтверждает участие.","source":"src/ProgramSearch.mjs, README.md"},{"topic":3,"q":"Что происходит, когда я нажимаю кнопку отправки заявки?","answer":"Браузер передаёт анкету серверу — программе, которая здесь работает на Node.js. Сервер проверяет права, сроки, поля анкеты и места. Если всё в порядке, он сохраняет заявку и возвращает её номер.","follow":"Где здесь API и что это вообще такое?","detail":"API — это правила обмена между браузером и сервером. Например, по адресу /api браузер может запросить данные для экрана или отправить команду apply, то есть «подать заявку».","source":"src/app.jsx, server.mjs"},{"topic":4,"q":"Если закрыть браузер и перезапустить сайт, заявки пропадут?","answer":"Поданные заявки останутся в SQLite — это база данных, которую сервер хранит в файле на диске. Туда же попадают прикреплённые работы. При запуске с той же базой сервер снова их прочитает.","follow":"Учебные записи попадут к настоящим участникам?","detail":"Для демонстрации и закрытых испытаний предусмотрены разные файлы базы. При первом запуске закрытого режима учебные аккаунты туда не переносятся.","source":"server.mjs, README.md"},{"topic":4,"q":"Что будет с заявками, если сломается диск?","answer":"В проекте есть отдельная программа для создания зашифрованных копий базы вместе с вложениями. Чтобы пережить поломку, нужно заранее настроить расписание, хранить копии на другом носителе и отдельно сохранить ключ.","follow":"Как убедиться, что копия годится?","detail":"Программа умеет проверить архив. Для полной проверки восстановим его в отдельную папку на испытательном сервере и убедимся, что открываются заявки и файлы.","source":"backup.mjs, BACKUP.md"},{"topic":5,"q":"Ребёнок идёт на физику и математику. Нужны две анкеты?","answer":"Если правила олимпиады позволяют выбрать оба предмета, анкету заполняют один раз. После подтверждения у каждого предмета будет свой номер заявки, свой статус и свой результат.","follow":"А если ко времени отправки по математике уже нет мест?","detail":"Сервер отменит всю эту подачу, включая физику. Это называется транзакцией — несколько записей сохраняются вместе или ни одна. Можно снять математику и отправить анкету снова.","source":"server.mjs, src/enrollmentRules.mjs"},{"topic":5,"q":"Если двое одновременно открыли анкету на последнее место, кому оно достанется?","answer":"Открытая форма место не закрепляет. Сервер по очереди проверяет и сохраняет заявки. Первая успешно сохранённая заявка займёт место, а второй участник увидит сообщение, что мест нет.","follow":"А заявка на рассмотрении уже занимает место?","detail":"Да. Место освобождается, если заявку отклонят, отзовут или переведут в резерв. При возвращении из резерва сервер снова проверит наличие места.","source":"server.mjs, src/model.mjs"},{"topic":6,"q":"Как сделать, чтобы школьный координатор видел заявки только своей школы?","answer":"Администратор выбирает роль координатора и указывает школу в настройках доступа. Сервер проверяет, с какими заявками этот человек может работать, и отбирает их до отправки в браузер.","follow":"Что делать, если один сотрудник отвечает за три школы?","detail":"Для него можно задать список из этих трёх школ. Выдавать доступ ко всему району для этого не нужно.","source":"server.mjs, src/model.mjs"},{"topic":6,"q":"Может ли кто угодно назваться родителем и увидеть данные ребёнка?","answer":"В закрытом режиме одного запроса на привязку недостаточно. Сотрудник центра проверяет полномочия представителя, а администратор подтверждает связь. Только после одобрения и нового входа родитель увидит данные ребёнка.","follow":"Сайт сам проверяет документы по государственным реестрам?","detail":"Такого подключения нет. Центру нужно определить, кто проверяет документы и как именно. В системе фиксируется решение человека.","source":"SECURITY.md, server.mjs"},{"topic":7,"q":"Как выгрузить в Excel только нужные нам сведения по заявкам?","answer":"В «Отчётах» выбираем «Заявки», задаём мероприятие и открываем «Столбцы». Оставляем нужные поля, расставляем их по порядку и проверяем таблицу перед скачиванием. Набор столбцов можно сохранить.","follow":"А как участнику получить справку или сертификат?","detail":"После начала мероприятия можно открыть одобренную или завершённую заявку и подтвердить фактические даты. Документ можно сохранить в Word или через печать в PDF. Подписывает его уполномоченный сотрудник.","source":"src/app.jsx, README.md"},{"topic":7,"q":"Родители уже получают уведомления на почту и в MAX?","answer":"Сейчас можно показать уведомление внутри кабинета. В демонстрации письма и сообщения в MAX наружу не уходят. Для внешней отправки предусмотрено подключение службы доставки центра.","follow":"Если служба приняла письмо, значит, семья его получила?","detail":"Это подтверждает только приём письма службой. Доставку получателю нужно проверять отдельно. Для MAX также нужна подтверждённая связь с получателем.","source":"src/delivery.mjs, README.md"},{"topic":8,"q":"Можем завтра разослать ссылку всем школам и открыть регистрацию?","answer":"Сейчас это локальная версия для показа на вымышленных данных. В ней можно свободно переключать роли, даже стать администратором. Для испытаний с ограниченным доступом предусмотрен отдельный режим.","follow":"Что ещё потребуется до запуска?","detail":"Нужно согласовать права и правила работы с данными, настроить защищённый доступ, почту, проверку файлов и резервные копии. Затем проверить всё на сервере центра и провести приёмку с сотрудниками и семьями.","source":"SECURITY.md, ANALYSIS.md"},{"topic":8,"q":"Сколько человек смогут записываться одновременно?","answer":"Подтверждённой цифры пока нет. Проверка одной заявки показывает, что правила работают. Для оценки скорости нужен отдельный тест на оборудовании центра с большим числом одновременных обращений.","follow":"Какой сценарий вы бы проверили в первую очередь?","detail":"Я бы смоделировал первую минуту приёма, когда семьи одновременно открывают каталог и отправляют анкеты. Замерим время ответа, посчитаем ошибки и сверим число занятых мест с лимитом.","source":"ANALYSIS.md, SECURITY.md"}];
+// The examples are for the educational demo dated 17 December 2026.
+const lessons = [
+{
+  title: 'Сайт и личные кабинеты', icon: 'layers', min: 2,
+  intro: 'Представь семью, которая ищет олимпиаду по физике. В «Вершине» можно найти программу, записаться и увидеть результат. Сотрудники центра работают с той же заявкой со своей стороны.',
+  shot: 'site', alt: 'Главная страница образовательного центра «Вершина»',
+  explore: 'Кто что видит',
+  tabs: [
+    ['Гость','Видит афишу, новости и опубликованные программы. Можно подобрать занятие по классу и направлению. Для подачи заявки понадобится вход.'],
+    ['Ученик','В кабинете выбирает предмет, заполняет анкету и получает номер. В «Моих заявках» видит статус, позже — результат.'],
+    ['Координатор','Находит заявку по номеру в разделе «Все заявки», если у него есть доступ к этой школе. Проверяет данные и меняет статус.']
+  ],
+  body: [
+    ['Одна программа на двух экранах','Администратор создаёт мероприятие и публикует его. Описание для сайта и для каталога в кабинете берётся из одной записи. Дату начала приёма можно поставить позже публикации.'],
+    ['Три части сайта','В браузере видна страница с кнопками. Сервер принимает действия и проверяет правила. База данных хранит то, что должно остаться после закрытия страницы.'],
+    ['Что такое стек','Так называют набор технологий проекта. Запомни три названия. React отвечает за экран, Node.js запускает серверный код, SQLite хранит данные.']
+  ],
+  say: 'На открытой части сайта семья выбирает программу. После входа ученик подаёт заявку. По её номеру сотрудник может найти ту же запись, а ученик увидит решение у себя.',
+  src: ['src/app.jsx • src/Showcase.jsx', "location.hash.startsWith('#site')", 'Эта проверка определяет, открыта ли публичная часть. Адрес с #site ведёт на сайт центра. Оба экрана используют один сервер.'],
+  quiz: [
+    ['Семья видит программу, но запись ещё закрыта. Почему так бывает?', ['Для кабинета забыли создать копию программы','Программу опубликовали до начала приёма','Для просмотра всегда нужен вход'],1,'Дату публикации и время приёма заявок можно разделить. Поэтому условия уже видны, а подача пока закрыта.'],
+    ['Как показать заказчику, что сотрудник и ученик работают с одной заявкой?', ['Найти её в двух кабинетах по одному номеру','Сравнить цвет кнопок','Открыть две одинаковые новости'],0,'У заявки один номер. В демо запомни его у ученика и найди у координатора, которому доступна эта школа.']
+  ]
+},
+{
+  title: 'Что видит пользователь', icon: 'panels-top-left', min: 3,
+  intro: 'Всё, что работает в браузере и реагирует на твои действия, называют фронтендом. Возьмём знакомый пример. Ты вводишь «ВсОШ физика» и список программ сразу меняется.',
+  shot:'search', alt:'Поиск по запросу «ВсОШ физика» в каталоге «Вершины»',
+  explore:'Из чего сделан поиск',
+  tabs:[
+    ['HTML','Описывает, что находится на экране. В данном случае нужно поле ввода, чтобы человек мог набрать запрос.'],
+    ['CSS','Задаёт внешний вид. Например, у поля есть скруглённые края и синяя рамка, когда в нём стоит курсор.'],
+    ['JavaScript','Код сопоставляет введённые слова с названиями программ и предметами. Учитывает «ВсОШ» как сокращение Всероссийской олимпиады школьников.'],
+    ['React','Помогает собирать экран из частей, которые называются компонентами. Данные изменились — React обновляет список карточек без перезагрузки страницы.']
+  ],
+  body:[
+    ['Почему список меняется сразу','Браузер уже получил доступные программы от сервера. Во время ввода он ищет в этом списке. Отправлять каждую букву на сервер не требуется.'],
+    ['Что происходит после входа','Сайт запоминает выбранную программу. Если запрос точно указал на доступный предмет, в форме появится подсказка. Ученик сам ставит галочку.'],
+    ['Как код попадает в браузер','Разработчик редактирует отдельные файлы. Инструмент esbuild объединяет код интерфейса в app.js. Браузер загружает его вместе со стилями. Это называют сборкой.']
+  ],
+  say:'Видимая часть написана на JavaScript с React. Например, поиск работает по уже загруженному каталогу. Когда пользователь вводит предмет, обновляется список программ.',
+  src:['src/ProgramSearch.mjs • src/SubjectChoice.jsx',".toLocaleLowerCase('ru')\n.replaceAll('ё', 'е')",'Эти две строки приводят буквы к нижнему регистру и заменяют «ё» на «е». Регистр и точки над «ё» не мешают поиску.'],
+  quiz:[
+    ['Куда отправляется каждая новая буква при поиске программы?', ['В базе сразу создаётся новая запись','В отдельный поисковый сервис','Браузер сам фильтрует загруженный список'],2,'Сначала браузер получает каталог. Затем код на JavaScript ищет совпадения в нём, а React обновляет экран.'],
+    ['Ученик нашёл олимпиаду через «ВсОШ физика». Что нужно сделать после входа?', ['Самому отметить предмет и подтвердить заявку','Только дождаться номера','Искать другую олимпиаду'],0,'Поиск может подсказать предмет. Сам поиск и даже вход не создают заявку.']
+  ]
+},
+{
+  title: 'Как работает сервер', icon: 'server', min: 2,
+  intro:'После нажатия «Подать заявку» экран отправляет данные другой программе. Это сервер. Часть сайта, которая обрабатывает такие обращения и применяет правила, называют бэкендом.',
+  explore:'Проследи путь заявки',
+  tabs:[
+    ['1. Запрос','Браузер собирает поля анкеты и список предметов. По адресу /api он отправляет команду apply. В переводе это «подать заявку».'],
+    ['2. Проверка','Сервер на Node.js выясняет, кто вошёл, можно ли ему подать заявку и остались ли места. Одной проверки в браузере мало.'],
+    ['3. Ответ','После успешной записи сервер возвращает номера заявок. Если проверка не прошла, он объясняет причину. Интерфейс показывает результат.']
+  ],
+  body:[
+    ['Что такое API','Это договорённость о том, как две программы общаются. Здесь браузер знает, куда отправить анкету, как назвать поля и какого ответа ждать.'],
+    ['Как читать POST /api','HTTP задаёт правила обмена. GET означает «получить», например загрузить каталог. POST используется для отправки данных или команды. /api — адрес внутри сайта.'],
+    ['Что передают','Данные записаны в формате JSON. Это текст с названиями полей и значениями. Поле op указывает действие, event — мероприятие, items — выбранные предметы и классы.']
+  ],
+  say:'Браузер отправляет анкету через API. Сервер на Node.js проверяет её по актуальным правилам, сохраняет данные и возвращает номер. Если мест уже нет, семья увидит причину отказа.',
+  src:['src/app.jsx • server.mjs',"op: 'apply', event: id, participantId: u.id, ...v, items",'Фрагмент команды из формы. Здесь передаются действие, мероприятие, участник, поля анкеты и выбор предметов.'],
+  quiz:[
+    ['При открытии анкеты было место, но перед отправкой его заняли. Кто это заметит?', ['Только браузер ученика','Сервер при проверке заявки','Только сотрудник при выгрузке Excel'],1,'В момент подачи сервер проверяет доступные места заново. Открытая форма ничего не бронирует.'],
+    ['Что означает API в этом примере?', ['Файл базы данных','Панель администратора','Правила обмена между браузером и сервером'],2,'Команда apply по адресу /api — конкретный пример обращения к серверу по этим правилам.']
+  ]
+},
+{
+  title:'Где хранятся данные', icon:'database', min: 2,
+  intro:'Ученик закрыл вкладку и открыл кабинет завтра. Поданная заявка осталась. Сервер сохранил её в базе данных SQLite — организованном хранилище в файле на диске.',
+  explore:'Что произойдёт с заявкой',
+  tabs:[
+    ['Закрыли вкладку','Заявка с присвоенным номером уже в базе. После входа браузер снова запросит её у сервера. Несохранённые поля формы — другой случай.'],
+    ['Перезапустили сервер','Если сервер открыл прежнюю базу, поданные заявки, статусы и прикреплённые работы останутся на месте.'],
+    ['Потеряли диск','Нужна заранее созданная копия на другом носителе и ключ к ней. Сам факт использования базы данных от потери диска не спасает.']
+  ],
+  body:[
+    ['Что лежит в файле','Записи о людях, мероприятиях и заявках, а также сами вложения. Для демонстрации используется demo.sqlite. У закрытого режима отдельная база private.sqlite.'],
+    ['Кто может скачать работу','Сервер сверяет формат загружаемого файла с его содержимым. При скачивании отдельно проверяет права на связанную запись. Для новых загрузок в закрытом режиме нужен антивирус.'],
+    ['Как восстановиться','В проекте есть программа для создания зашифрованной копии. Для регулярной работы нужно настроить расписание, отдельно хранить ключ и проверить восстановление на другом экземпляре.']
+  ],
+  say:'Заявки и файлы сохраняются на стороне сервера в SQLite. Закрытие браузера их не удаляет. Для защиты от поломки диска нужны регулярные копии и проверка восстановления.',
+  src:['server.mjs • backup.mjs',"demo ? 'demo' : 'private'",'Так код выбирает имя базы в зависимости от режима запуска. К нему добавляется окончание .sqlite.'],
+  quiz:[
+    ['Где искать заявку после перезапуска сайта?', ['В той же базе SQLite','Только в истории браузера','В последнем выгруженном отчёте'],0,'Сервер читает сохранённую запись из базы. Для повторного просмотра Excel не нужен.'],
+    ['Что поможет при поломке диска сервера?', ['Открыть новую вкладку','Восстановить заранее сохранённую копию с другого носителя, используя ключ','Переключиться на другую роль'],1,'Для этого нужны отдельное хранение копий и ключа, расписание и заранее проверенное восстановление.']
+  ]
+},
+{
+  title:'Заявки и свободные места', icon:'clipboard-check', min:3,
+  intro:'Ученик хочет пойти на физику и математику. Анкета одна, а у каждого предмета будет свой номер, статус и результат. Попробуй поменять условия перед отправкой.',
+  shot:'subjects', alt:'Карточка олимпиады с раскрытым списком предметов',
+  explore:'Проверь на двух предметах', simulation:true,
+  body:[
+    ['Проверка анкеты','Сервер сверяет сроки по Москве, класс участника, согласие, документы, обязательные поля, повторы и места по каждому предмету. Такую проверку данных называют валидацией.'],
+    ['Что такое транзакция','Сервер сохраняет выбранные заявки вместе. Если по второму предмету возникла ошибка, первая запись тоже отменяется. Можно изменить выбор и повторить отправку.'],
+    ['Кто получит последнее место','Первая успешно записанная заявка занимает место, даже пока она на рассмотрении. Вторая получит отказ. Автоматической записи в резерв при нехватке мест нет.'],
+    ['Что означает статус','Резерв не занимает место, но не даёт создать дубль. Отозванная и отклонённая заявки освобождают место. Одобрение и зачисление в учебную группу — два отдельных действия.']
+  ],
+  say:'Анкета заполняется один раз, а на каждый предмет создаётся отдельная заявка. Сервер проверяет места при отправке. Если хотя бы один предмет недоступен, вся подача отменяется.',
+  src:['server.mjs • src/model.mjs',"checkPlace(e, s, uid)",'Перед выдачей номера для каждого выбранного предмета проверяются места и повторная подача. Все заявки одной отправки записываются в рамках общей транзакции.'],
+  quiz:[
+    ['Физика доступна, но математика уже заполнена. Ученик отправляет оба предмета. Сколько заявок сохранится?',['Одна, только на физику','Две, математика уйдёт в резерв','Ни одной'],2,'При ошибке транзакция отменяет обе записи этой подачи. Можно снять математику и подать на физику заново.'],
+    ['Осталось одно место. Первая заявка уже «На рассмотрении». Получит ли его второй участник?', ['Пока нет, место уже занято','Да, до одобрения оно свободно','Да, если открыть форму раньше'],0,'Статус «На рассмотрении» уже учитывается в лимите. Открытие формы не влияет на очерёдность.']
+  ]
+},
+{
+  title:'Роли и права доступа', icon:'shield-check', min:3,
+  intro:'Вход отвечает на вопрос «Кто ты?». Проверка прав отвечает на другой вопрос — «Что тебе можно делать?». Даже если два человека вошли на один сайт, доступные им данные могут отличаться.',
+  explore:'Выбери одну из шести ролей',
+  tabs:[
+    ['Ученик','Подаёт собственные заявки, видит статусы, расписание и результаты.'],
+    ['Родитель','Может выбрать связанного с ним ребёнка и действовать от его имени. В закрытом режиме связь должна быть подтверждена.'],
+    ['Педагог','По умолчанию ведёт группы и занятия, размещает материалы, проверяет задания и может работать с отчётами.'],
+    ['Эксперт','Проверяет доступные ему работы, выставляет оценку и оставляет комментарий.'],
+    ['Координатор','Работает с заявками, кодами, результатами и отчётами. Область доступа можно ограничить школой, списком школ, муниципалитетом или регионом.'],
+    ['Администратор','Управляет мероприятиями, публикациями и пользователями. Может назначать разрешения сотрудникам.']
+  ],
+  body:[
+    ['Как сайт узнаёт пользователя','Проверка пароля или кода называется аутентификацией. Затем сервер выдаёт случайный ключ сеанса. Браузер хранит его в небольшой записи cookie и передаёт при обращении к сайту.'],
+    ['Почему скрытой кнопки мало','Авторизация — проверка права на действие. Сервер сам определяет, какие заявки можно показать координатору и что разрешено изменить.'],
+    ['Чем отличается демо','На показе роли переключаются свободно. В закрытом режиме нужно войти под своим аккаунтом. Чтобы родитель увидел ребёнка, его полномочия проверяет сотрудник, связь подтверждает администратор. Нужен новый вход.']
+  ],
+  say:'Права проверяются на сервере. Например, школьный координатор может работать только с заявками разрешённых школ. На демонстрации мы можем быстро сменить роль, чтобы показать оба кабинета.',
+  src:['src/model.mjs • server.mjs','u?.rights ?? basic[u?.role] ?? []','Сначала используются индивидуальные разрешения, а если их нет — стандартные права роли. Границы по школам сервер проверяет дополнительно.'],
+  quiz:[
+    ['Координатор отвечает за три школы. Как выдать ему нужный доступ?', ['Дать роль администратора','Указать эти три школы в его настройках','Скрыть лишние кнопки в браузере'],1,'Список школ задаёт границы доступа. Сервер учитывает их при выдаче и изменении данных.'],
+    ['Пароль уже проверен. Что определяет, можно ли открыть выбранную заявку?', ['Название браузера','Наличие ссылки на заявку','Проверка прав и границ доступа на сервере'],2,'Это авторизация. Аутентификация уже состоялась, когда пользователь подтвердил свою личность.']
+  ]
+},
+{
+  title:'Результаты и уведомления', icon:'file-spreadsheet', min:3,
+  intro:'Номер заявки связывает участника, его работу и результат. Сотрудник может выгрузить таблицу, внести баллы, загрузить её обратно и проверить совпадения.',
+  explore:'Что получает каждая сторона',
+  tabs:[
+    ['Сотрудник','В «Отчётах» выбирает мероприятие, оставляет нужные столбцы и скачивает Excel. Набор столбцов можно сохранить.'],
+    ['Участник','После публикации может увидеть свой результат в кабинете. Для справки или сертификата после начала мероприятия нужны одобренная или завершённая заявка и подтверждение фактических дат.'],
+    ['Почтовая служба','В демо внешние письма не отправляются. Для закрытого запуска предусмотрен шлюз — служба, которая принимает сообщение и передаёт его дальше.']
+  ],
+  body:[
+    ['Как сводят работы и баллы','Для баллов в «Координации ВсОШ» скачай «Протокол Excel». Сохрани номера заявок, заполни баллы и загрузи таблицу кнопкой «Баллы». Проверь совпадения. Для загрузки самих работ указывай номер заявки в имени файла.'],
+    ['Где формируется Excel','Модуль ExcelJS загружается в браузере по необходимости. Он умеет создавать и читать файлы XLSX. В журнале фиксируется запрос выгрузки.'],
+    ['Что с уведомлениями','Внутреннее уведомление можно показать в кабинете. Реальную почту нужно подключить и проверить через шлюз центра. Для MAX ещё требуется подтверждение получателя. Приём шлюзом сам по себе не доказывает доставку.']
+  ],
+  say:'Результат привязан к номеру заявки. Есть обмен через Excel и уведомления в кабинете. Реальную доставку писем и сообщений в MAX нужно отдельно согласовать, подключить и проверить.',
+  src:['src/app.jsx • src/delivery.mjs',"book = new Excel.Workbook()", 'Так в браузере создаётся новая книга Excel. Доставка уведомлений вынесена в отдельный модуль и к выгрузке этой книги не привязана.'],
+  quiz:[
+    ['В протоколе есть два однофамильца. По чему сопоставлять строки с заявками?', ['По номерам заявок','По порядку строк','По одному только имени'],0,'Номер позволяет отличать участников и даже разные предметы одного ученика. Его важно сохранить в таблице.'],
+    ['Шлюз принял письмо. Что можно утверждать?', ['Семья прочитала сообщение','Сообщение передано службе доставки','MAX подтвердил получателя'],1,'Подтверждение шлюза касается только передачи сообщения. Получение и прочтение — отдельные события.']
+  ]
+},
+{
+  title:'От демо до запуска', icon:'rocket', min:2,
+  intro:'Сегодня «Вершина» запускается на одном компьютере. На встрече можно пройти путь от поиска до результата на вымышленных данных. Для открытия доступа школам ещё нужна подготовка.',
+  explore:'На каком этапе проект',
+  tabs:[
+    ['Демо','Публичный каталог, кабинеты, приём и обработка заявок, роли, отчёты и учебные материалы можно продемонстрировать локально.'],
+    ['Закрытая проверка','Есть отдельная база без учебных аккаунтов и свободной смены ролей. Нужно настроить доступы, справочники, антивирус и внешние службы.'],
+    ['Запуск для школ','Потребуются сервер центра, защищённое соединение, проверка прав, резервное копирование, нагрузочные испытания и приёмка с реальными представителями ролей.']
+  ],
+  body:[
+    ['Что значит «локально»','Адрес 127.0.0.1 указывает на этот же компьютер. Отправив такой адрес заказчику, ты не дашь ему доступ к своему экземпляру.'],
+    ['Как говорить о готовности','Можно показать путь заявки и обмен таблицами. Прямые подключения к «Сириусу» и Яндекс Контесту не выполнены. Внешнюю доставку и антивирус проверяли на имитаторах.'],
+    ['Если спросят про нагрузку','Гарантированной цифры нет. Для ответа нужно воспроизвести пик регистрации на целевом сервере, измерить время ответа и число ошибок, проверить занятые места.']
+  ],
+  say:'Сейчас можно пройти весь основной сценарий в локальной версии на учебных данных. Перед открытием регистрации для школ нужно проверить инфраструктуру, доступы, внешние подключения и нагрузку.',
+  src:['server.mjs • ANALYSIS.md • SECURITY.md',".listen(port, '127.0.0.1'",'В этом фрагменте запуска сервер принимает подключения только с текущего компьютера. Публикация тренажёра в Telegram не меняет доступ к платформе.'],
+  quiz:[
+    ['Заказчик просит ссылку на работающий у тебя адрес 127.0.0.1. Что ему объяснить?', ['По ссылке уже смогут войти все школы','Ссылка заработает после смены роли','Такой адрес открывает компьютер самого пользователя'],2,'Для удалённого доступа к платформе нужен отдельно подготовленный сервер. Для показа можно поделиться экраном.'],
+    ['Как ответить на вопрос «Выдержит ли сайт тысячу одновременных заявок?»',['Пообещать, потому что форма работает','Объяснить, что нужен тест пиковой нагрузки на целевом сервере','Сослаться на размер таблицы Excel'],1,'Работоспособность одного сценария не определяет пропускную способность. Конкретные цифры даст нагрузочный тест.']
+  ]
+}
+];
+
+const $=s=>document.querySelector(s), main=$('#content'), modal=$('#overlay');
+const e=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const I=(name,size=20)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" class="ico ${name}">${icons[name]}</svg>`;
+const btn=(act,txt,cls='btn',attr='')=>`<button type="button" data-act="${act}" class="${cls}" ${attr}>${txt}</button>`;
+const ib=(act,icon,label,cls='')=>btn(act,I(icon,21),'icon-btn '+cls,`aria-label="${label}" title="${label}"`);
+const navs=[['home','book-open','Курс'],['practice','messages-square','Репетиция'],['dict','book-a','Словарь'],['brief','notebook-tabs','Шпаргалка']];
+const key='vershina.edu.v1';
+let st={done:[],marks:[],rates:{},last:0,steps:{},theme:''},persist=true;
+try { const before=JSON.parse(localStorage.getItem(key)); if(before && Array.isArray(before.done) && Array.isArray(before.marks))Object.assign(st,before); } catch {persist=false}
+function save(){try{localStorage.setItem(key,JSON.stringify(st))}catch{persist=false}}
+let view={page:'home'},hist=[],tg=null,toastTimer;
+const roll=()=>{const n=st.last;return !st.done.includes(n)?n:lessons.findIndex((_,i)=>!st.done.includes(i))};
+const isDark=()=>st.theme?st.theme==='dark':tg?tg.colorScheme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+function theme(){
+ const dark=isDark();document.documentElement.dataset.mode=dark?'dark':'light';
+ const bg=dark?'#101827':'#f5f7fb',bar=dark?'#182236':'#ffffff';
+ $('meta[name=theme-color]').content=bg;
+ if(tg?.isVersionAtLeast('6.1')){tg.setHeaderColor(tg.isVersionAtLeast('6.9')?bar:'bg_color');tg.setBackgroundColor(bg)}
+ if(tg?.isVersionAtLeast('7.10'))tg.setBottomBarColor(bar);
+}
+function initTelegram(){
+ const app=window.Telegram?.WebApp;
+ if(!app || app.platform==='unknown' && !app.initData || tg)return;
+ tg=app;
+ try{
+ tg.ready(); tg.expand();
+ if(tg.isVersionAtLeast('6.1'))tg.BackButton.onClick(back);
+ tg.onEvent('themeChanged',()=>{theme();header()});
+ theme(); syncBack();header();
+ }catch{}
+}
+function syncBack(){
+ if(tg?.isVersionAtLeast('6.1'))tg.BackButton[modal.open||view.page!=='home'?'show':'hide']()
+}
+function buzz(ok){try{if(tg?.isVersionAtLeast('6.1'))tg.HapticFeedback.notificationOccurred(ok?'success':'warning')}catch{}}
+function notice(msg){const box=$('#notice');box.textContent=msg;box.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>box.classList.remove('on'),2200)}
+function header(){
+ const page=view.page==='lesson'?'home':view.page==='round'?'practice':view.page;
+ $('#top').innerHTML=btn('nav:home',`<img src="${files.logo}" alt="" width="39" height="39">Вершина`,'brand','aria-label="Вершина. К началу курса"')+
+ `<nav aria-label="Разделы">${navs.map(([p,icon,title])=>btn('nav:'+p,I(icon)+title,'nav-btn',page===p?'aria-current="page"':'')).join('')}</nav>`+
+ `<div class="tools">${ib('nav:saved','bookmark','Закладки',(page==='saved'?'selected ':'')+(st.marks.length?'has':''))}${ib('theme',isDark()?'sun':'moon',isDark()?'Светлая тема':'Тёмная тема')}</div>`;
+}
+function go(next,push=true){
+ if(modal.open)modal.close();
+ if(push)hist.push({...view,y:window.scrollY});
+ view=next;paint();
+}
+function back(){
+ if(modal.open){modal.close();return}
+ if(hist.length){view=hist.pop();paint(view.y)}
+ else if(view.page!=='home')go({page:'home'},false);
+}
+function nav(page){hist=[];go({page},false)}
+function paint(y=0){
+ header();syncBack();
+ main.innerHTML=({home,lesson,dict,practice,round,brief,saved})[view.page]();
+ if(view.page==='dict')filterTerms();
+ if(view.page==='lesson'&&view.step===0&&view.i===4)simulate();
+ document.title=(main.querySelector('h1')?.textContent||'Курс')+' · Вершина';
+ main.focus({preventScroll:true});window.scrollTo(0,y);
+}
+function mark(id){
+ const on=st.marks.includes(id);
+ return btn('mark:'+id,I('bookmark',20),'icon-btn mbtn '+(on?'selected':''),`aria-pressed="${on}" aria-label="${on?'Убрать из закладок':'В закладки'}" title="${on?'Убрать из закладок':'В закладки'}"`)
+}
+function heading(txt,sub=''){return `<div class="page-title"><h1>${txt}</h1>${sub?`<p>${sub}</p>`:''}</div>`}
+function lineBack(label='Назад',extra=''){return `<div class="lineback">${btn('back',I('arrow-left',18)+label,'link')}${extra}</div>`}
+function progress(count,total){return `<div class="track" role="progressbar" aria-valuenow="${count}" aria-valuemin="0" aria-valuemax="${total}" aria-label="Прогресс"><b style="width:${count/total*100}%"></b></div>`}
+function tile(i){return `<span class="tile t${i}">${I(lessons[i].icon,24)}</span>`}
+function lessonLink(i){
+ const l=lessons[i],done=st.done.includes(i),now=roll()===i;
+ return btn('learn:'+i,`${tile(i)}<span class="rowtext"><strong>${l.title}</strong><small>Урок ${i+1} <i></i> ${l.min} мин${done?' <i></i> Пройден':st.steps[i]>0?' <i></i> В процессе':''}</small></span><span class="end ${done?'done':now?'now':''}">${done?I('check',18):now?I('play',15):I('chevron-right')}</span>`,'row lesson-row')
+}
+function home(){
+ const next=roll(),n=st.done.length,any=Object.keys(st.steps).length>0;
+ const title=next<0?'Повторить курс':any?'Продолжить':'Начать курс';
+ return `<section class="cover"><img alt="" class="peaks" src="${files.mountain}" fetchpriority="high"><div class="covertext">
+ <h1>Как устроен сайт<br>«Вершина»</h1>
+ <div class="meta">${I('book-open',18)}8 уроков<i></i>${I('clock',17)}20 минут</div>
+ ${btn('learn:'+Math.max(next,0),I('play',16)+title,'btn start')}</div></section>
+ <div class="columns"><section class="syllabus"><div class="sectiontitle"><h2>Программа курса</h2><div class="meter">${progress(n,8)}<span>${n} из 8</span></div></div>
+ <div class="panel list">${lessons.map((_,i)=>lessonLink(i)).join('')}</div>
+ <p class="fineprint">${I('hard-drive',16)}${persist?'Прогресс сохраняется в этом браузере':'Браузер запретил сохранение прогресса'}</p></section>
+ <aside><div class="sectiontitle"><h2>Перед встречей</h2></div>
+ ${btn('begin:all',`<img src="${files.reader}" alt=""><span class="eyeline">${practiceData.length} вопросов</span><strong>Репетиция<br>с заказчиком</strong><span class="action">Начать ${I('arrow-right',18)}</span>`,'feature warm')}
+ ${btn('nav:brief',`<img src="${files.plane}" alt=""><span class="eyeline">2 минуты</span><strong>Короткая<br>шпаргалка</strong><span class="action">Открыть ${I('arrow-right',18)}</span>`,'feature sky')}
+ ${btn('nav:dict',`<span>${I('book-a',23)}</span><span class="rowtext"><strong>Словарь</strong><small>${terms.length} терминов с примерами</small></span>${I('chevron-right')}`,'panel mini-link')}</aside></div>`
+}
+function learn(i,step){
+ const resume=step??(st.done.includes(i)?0:st.steps[i]||0);
+ st.last=i;st.steps[i]=resume;save();
+ go({page:'lesson',i,step:resume,tab:0});
+}
+function stepTo(step){
+ const i=view.i;st.steps[i]=step;save();
+ Object.assign(view,{step,choice:null,tab:0});paint();
+}
+function capture(l){return l.shot?btn('photo:'+l.shot,`<img alt="${l.alt}" src="${files[l.shot]}"><span>${I('maximize-2',17)}</span>`,'capture','aria-label="Увеличить снимок сайта"'):''}
+function tabs(l){return `<div class="example"><h3>${l.explore}</h3><div class="pills">${l.tabs.map(([t],k)=>btn('tab:'+k,t,'pill',`aria-pressed="${view.tab===k}"`)).join('')}</div><p id="tabcopy" aria-live="polite">${l.tabs[view.tab][1]}</p></div>`}
+function simulation(){return `<div class="example"><h3>Проверь на двух предметах</h3><p>Выбери предметы. Остальные условия выполнены.</p>
+ <label class="check"><input type="checkbox" id="phys" checked>Физика <small>1 место</small></label>
+ <label class="check"><input type="checkbox" id="math" checked>Математика <small id="slots"></small></label>
+ <label class="check switch"><input type="checkbox" id="full" checked>По математике заняли последнее место</label>
+ <div class="receipt" id="outcome" aria-live="polite"></div></div>`}
+function simulate(){
+ const a=$('#phys').checked,b=$('#math').checked,full=$('#full').checked;
+ $('#slots').textContent=full?'Мест нет':'1 место';
+ $('#outcome').classList.toggle('no',b&&full);
+ $('#outcome').innerHTML=!(a||b)?'Отметь хотя бы один предмет.':b&&full?`<b>Сохранится 0 заявок</b>По математике мест нет.${a?' Вся подача отменится. Сними математику, чтобы подать на физику.':''}`:`<b>${a&&b?'Сохранятся 2 заявки':'Сохранится 1 заявка'}</b>${a?'Физика · № 101':''}${a&&b?'<br>':''}${b?'Математика · № '+(a?'102':'101'):''}`
+}
+function termsFor(i){return `<div class="related"><h3>Слова из урока</h3><div class="pills">${terms.map((t,j)=>t.topic===i+1?btn('term:'+j,t.term,'pill'):'').join('')}</div></div>`}
+function answerBox(txt,label='Как сказать заказчику'){return `<div class="quote"><h3>${I('message-circle',19)}${label}</h3><p>${txt}</p></div>`}
+function source(l){return `<details><summary>${I('code-xml')}Где это в коде${I('chevron-down',18)}</summary><div><small>${e(l.src[0])}</small><pre>${e(l.src[1])}</pre><p>${l.src[2]}</p></div></details>`}
+function lesson(){
+ const {i,step}=view,l=lessons[i];
+ let body='',next='',prev='';
+ if(step===0){
+ body=`<h1>${l.title}</h1><p>${l.intro}</p>${capture(l)}${l.simulation?simulation():tabs(l)}${termsFor(i)}`;
+ next=btn('step:1','Как это работает'+I('arrow-right'));
+ }else if(step===1){
+ body=`<h1>${l.title}</h1>${l.body.map(([h,p])=>`<div class="chunk"><h3>${h}</h3><p>${p}</p></div>`).join('')}${answerBox(l.say)}${source(l)}${termsFor(i)}`;
+ next=btn('step:2','Проверить себя'+I('arrow-right'));
+ }else if(step<4){
+ let [q,opts,right,why]=l.quiz[step-2], picked=view.choice!=null,ok=view.choice===right;
+ body=`<h1 class="question">${q}</h1><div class="answers">${opts.map((s,k)=>btn('pick:'+k,`<span>${view.choice===k?I(ok?'check':'x',18):'АБВ'[k]}</span>${s}`,'answer '+(view.choice===k?(ok?'correct':'wrong'):''),picked?'disabled':'')).join('')}</div><div aria-live="polite">${picked?`<div class="feedback ${ok?'correct':'wrong'}"><strong>${ok?'Верно':'Попробуй ещё раз'}</strong><p>${why}</p></div>`:''}</div>`;
+ if(picked)next=ok?btn('step:'+(step+1),(step===2?'Следующий вопрос':'Завершить урок')+I('arrow-right')):btn('step:'+step,I('rotate-ccw',18)+'Ответить снова');
+ }else{
+ let n=lessons.findIndex((_,k)=>k>i&&!st.done.includes(k));if(n<0)n=roll();
+ body=`<div class="victory"><img alt="" src="${n===-1?files.cup:files.gondola}"><h1>${n===-1?'Курс пройден':'Урок пройден'}</h1><p>Готово ${st.done.length} из 8 уроков. ${n===-1?'Пора отвечать на вопросы заказчика.':'Теперь произнеси ответ своими словами.'}</p></div>${answerBox(l.say)}`;
+ next=btn(n===-1?'begin:all':'next:'+n,(n===-1?'К репетиции':'Следующий урок')+I('arrow-right'));
+ }
+ if(step>0&&step<4)prev=btn('step:'+(step-1),I('arrow-left',18)+'Назад','link');
+ if(step===4)prev=btn('nav:home','К программе','link');
+ const label=['Знакомство','Разбор','Вопрос 1 из 2','Вопрос 2 из 2','Итог'][step];
+ return `<article class="reading">${lineBack('Назад',mark('l'+i))}<div class="panel paper">
+ <div class="kicker">Урок ${i+1} из 8 <i></i> ${label}</div><div class="segments">${[0,1,2,3].map(k=>`<b class="${k<=step?'filled':''}"></b>`).join('')}</div>
+ ${body}<div class="foot">${prev}${next}</div></div></article>`
+}
+
+function dict(){
+ return `<div class="reading">${heading('Словарь','Как произнести термин, что он значит и где встречается в «Вершине».')}
+ <div class="search">${I('search',21)}<input id="query" aria-label="Поиск по словарю" autocomplete="off" type="search" placeholder="Например, риэкт или сервер" value="${e(view.query||'')}"></div>
+ <div class="filterline"><select aria-label="Урок" id="topic"><option value="0">Все уроки</option>${lessons.map((l,i)=>`<option value="${i+1}" ${view.topic===i+1?'selected':''}>${i+1}. ${l.title}</option>`).join('')}</select><span id="found" aria-live="polite"></span></div>
+ <div id="terms" class="panel list"></div></div>`
+}
+function filterTerms(){
+ const norm=s=>s.toLowerCase().replaceAll('ё','е').replace(/[^a-zа-я0-9]/gi,'');
+ const q=norm(view.query||'');
+ const list=terms.map((t,i)=>({...t,i})).filter(t=>(!view.topic||t.topic===view.topic)&&[t.term,t.say,t.plain,t.example].some(s=>norm(s).includes(q)))
+ .sort((a,b)=>Number(norm(b.term).startsWith(q)||norm(b.say).startsWith(q))-Number(norm(a.term).startsWith(q)||norm(a.say).startsWith(q))||a.term.localeCompare(b.term,'ru'));
+ $('#found').textContent=`${list.length} из ${terms.length}`;
+ $('#terms').innerHTML=list.length?list.map(t=>termLink(t.i)).join(''):`<div class="empty"><h3>Совпадений нет</h3><p>Попробуй другое слово или выбери все уроки.</p>${btn('clear','Сбросить поиск','btn secondary')}</div>`;
+}
+function termLink(i){
+ const t=terms[i];
+ return `<div class="dictrow">${btn('term:'+i,`<span><strong>${t.term}</strong>${t.say?`<small>${t.say}</small>`:''}</span><span>${t.plain}</span>`,'definition')}${mark('t'+i)}</div>`
+}
+function present(html,photo=false){
+ modal.className=photo?'photo':'';
+ modal.innerHTML=html;
+ if(!modal.open)modal.showModal();
+ modal.scrollTop=0;syncBack();
+}
+function openTerm(i){
+ const t=terms[i],j=t.topic-1;
+ present(`<div class="modhead"><span class="kicker">Словарь</span>${mark('t'+i)}${ib('close','x','Закрыть')}</div>
+ <h2 id="caption">${t.term}</h2>${t.say?`<div class="say">Читается «${t.say}»</div>`:''}<p>${t.plain}</p>
+ ${answerBox(t.example,'В «Вершине»')}${view.page==='lesson'&&view.i===j?btn('close','Вернуться в урок','btn secondary'):btn('fromTerm:'+j,`Урок ${t.topic}. ${lessons[j].title} ${I('arrow-right',18)}`,'link termgo')}`);
+}
+function saved(){
+ const group=(t,name,fn)=>{
+ const ids=st.marks.filter(id=>id[0]===t).map(id=>+id.slice(1));
+ return ids.length?`<section class="block"><h2>${name}</h2><div class="panel list">${ids.map(fn).join('')}</div></section>`:'';
+ };
+ return `<div class="reading">${lineBack()}${heading('Закладки')}${st.marks.length?group('l','Уроки',lessonLink)+group('q','Вопросы',questionLink)+group('t','Термины',termLink):
+ `<div class="panel empty">${I('bookmark',36)}<h2>Здесь пока пусто</h2><p>Нажми на значок закладки в уроке, словаре или репетиции, чтобы быстро вернуться к материалу.</p>${btn('nav:home','Открыть курс')}</div>`}</div>`
+}
+function questionLink(i){
+ const r=st.rates[i];
+ return `<div class="dictrow">${btn('ask:'+i,`<small>Вопрос ${i+1}${r==='again'?' · Повторить':r==='ok'?' · Знаю':''}</small><strong>${practiceData[i].q}</strong>`,'definition qline')}${mark('q'+i)}</div>`
+}
+function practice(){
+ const again=Object.values(st.rates).filter(v=>v==='again').length;
+ const count=Object.values(st.rates).filter(v=>v==='ok').length;
+ return `<div class="reading">${heading('Репетиция с заказчиком','Ответь вслух, затем сравни с примером. У каждого вопроса есть уточнение.')}
+ <div class="panel drill"><div class="sectiontitle"><h2>Уверенные ответы</h2><span>${count} из ${practiceData.length}</span></div>${progress(count,practiceData.length)}
+ <div class="actions">${btn('begin:all',I('play',15)+(count||again?'Пройти заново':'Начать репетицию'))}${again?btn('begin:again',`Повторить трудные · ${again}`,'btn secondary'):''}</div></div>
+ <div class="sectiontitle"><h2>Вопросы заказчика</h2>${btn('begin:random',I('shuffle',17)+'Вразброс','link')}</div>
+ <div class="panel list">${practiceData.map((_,i)=>questionLink(i)).join('')}</div></div>`;
+}
+function begin(mode,index){
+ let order=practiceData.map((_,i)=>i);
+ if(mode==='random'){for(let j=order.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[order[j],order[k]]=[order[k],order[j]]}}
+ if(mode==='again')order=order.filter(i=>st.rates[i]==='again');
+ if(mode==='single')order=[index];
+ const next={page:'round',order,pos:0,phase:0};
+ if(view.page==='round')go(next,false);else go(next)
+}
+function round(){
+ const {pos,phase,order}=view,i=order[pos],l=practiceData[i],done=pos>=order.length;
+ const again=order.filter(n=>st.rates[n]==='again').length;
+ const body=done?`<div class="victory"><img src="${files.cup}" alt=""><h1>Репетиция пройдена</h1><p>Уверенных ответов — ${order.length-again} из ${order.length}. ${again?'Повтори вопросы, которые вызвали трудности.':'Можно освежить детали в шпаргалке.'}</p></div><div class="actions">${again?btn('repeatRound',I('rotate-ccw',18)+'Повторить трудные'):btn('nav:brief','Открыть шпаргалку')}${btn('nav:practice','К вопросам','btn secondary')}</div>`:
+ `<div class="kicker">Репетиция <i></i> Вопрос ${pos+1} из ${order.length}</div>${progress(pos+1,order.length)}
+ <span class="asker">${I('messages-square',18)} Заказчик</span>
+ <h1 class="question">${l.q}</h1>
+ ${phase===0?`<p class="muted">Попробуй ответить вслух за 20–30 секунд. Запись голоса не ведётся.</p>${btn('reveal','Показать ответ'+I('arrow-right'))}`:answerBox(l.answer,'Пример ответа')}
+ ${phase===1?btn('reveal','Уточняющий вопрос'+I('arrow-right')):''}
+ ${phase>1?`<h3 class="follow">${l.follow}</h3>${phase===2?btn('reveal','Сверить ответ'+I('arrow-right')):answerBox(l.detail,'Можно ответить так')+
+ `<div class="sourceline">${e(l.source)}</div><h3>Как получилось?</h3><div class="actions">${btn('rate:again',I('rotate-ccw',17)+'Повторить','btn secondary')}${btn('rate:ok',I('check',18)+'Знаю')}</div>`}`:''}`;
+ return `<article class="reading">${lineBack('Назад',done?'':mark('q'+i))}<div class="panel paper rehearsal">${body}</div>${done?'':btn('fromTerm:'+(l.topic-1),`${I('book-open',18)} Урок ${l.topic}. ${lessons[l.topic-1].title}`,'link termgo')}</article>`
+}
+function brief(){
+ const facts=[
+ ['Экран','React собирает страницы из компонентов. JavaScript обрабатывает действия, CSS задаёт внешний вид. Поиск по загруженному каталогу работает в браузере.',1],
+ ['Сервер','Node.js запускает серверный код. Через API браузер отправляет анкету. Команда apply означает «подать заявку». Сервер сверяет права, сроки, заполнение и места.',2],
+ ['Хранение','SQLite сохраняет записи и вложения в файле базы. Перезапуск с той же базой их сохраняет. Копии по расписанию нужно настроить отдельно.',3],
+ ['Два предмета','Одна анкета, две заявки, два номера. Если на втором предмете мест нет, обе записи этой отправки отменяются. Это транзакция.',4],
+ ['Доступ','Ученик, родитель, педагог, эксперт, координатор и администратор. Роль задаёт права по умолчанию. Сервер дополнительно проверяет, какие школы доступны.',5],
+ ['Результат','Номер связывает заявку, работу и баллы. Есть обмен через Excel и уведомления в кабинете. Прямая связь с внешними площадками пока не настроена.',6],
+ ['Готовность','Это локальное демо. Перед запуском для школ нужны сервер, HTTPS, проверка прав и файлов, шлюз для почты, копии и испытания под нагрузкой.',7]
+ ];
+ return `<div class="reading">${heading('Шпаргалка','Главное перед встречей за 2 минуты')}
+ <div class="panel paper summary">${answerBox('«Вершина» связывает сайт центра и личные кабинеты. Семья выбирает олимпиаду, подаёт заявку и получает номер. По этому номеру сотрудник находит заявку, а ученик видит решение и результат.','О проекте за 20 секунд')}
+ ${facts.map(([h,p,i])=>`<section class="chunk">${btn('fromTerm:'+i,h+I('chevron-right',17),'link topiclink')}<p>${p}</p></section>`).join('')}
+ <h2>Что показать на встрече</h2>
+ <ol><li>Открой демоверсию на компьютере через «Открыть сайт центра.cmd». Используй только вымышленные данные.</li><li>Введи «ВсОШ физика», открой программу с доступной записью. При необходимости заранее проверь даты и места.</li><li>Войди как ученик, отметь предмет, подтверди анкету и запомни номер.</li><li>В демо переключись на координатора нужной школы. В «Все заявки» найди номер и измени статус.</li><li>Вернись к ученику и покажи обновление в «Моих заявках».</li></ol>
+ <h2>Сложные вопросы</h2>
+ ${[['Сколько человек выдержит сайт?','«Цифру смогу назвать после проверки на сервере центра. Будем моделировать первый день регистрации, замерять задержки и сверять количество занятых мест».'],['Кто именно делал сайт?','Назови только те задачи, которые действительно выполнил. Если при разработке помогал ИИ, можно сказать «В работе использовал ИИ. Могу показать, как проходит заявка и где проверяются места».'],['А если я не знаю ответа?','«Здесь не хочу гадать. Покажу, что уже работает, а эту деталь сверю с кодом и вернусь с точным ответом».']].map(([q,p])=>`<details><summary>${q}${I('chevron-down',18)}</summary><div>${p}</div></details>`).join('')}
+ <div class="foot">${btn('begin:all',I('messages-square')+'Перейти к репетиции')}</div></div></div>`
+}
+
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button[data-act]');
+ if(!b||b.disabled)return;
+ const [a,id]=b.dataset.act.split(':'),i=Number(id);
+ switch(a){
+ case 'nav':nav(id);break;
+ case 'theme':st.theme=isDark()?'light':'dark';save();theme();header();break;
+ case 'mark':{
+ const had=st.marks.includes(id);
+ st.marks=had?st.marks.filter(x=>x!==id):[id,...st.marks];save();header();
+ if(view.page==='saved'&&!modal.open)paint(scrollY);
+ else{
+ document.querySelectorAll(`[data-act="mark:${id}"]`).forEach(el=>el.outerHTML=mark(id));
+ const current=(modal.open?modal:main).querySelector(`[data-act="mark:${id}"]`);current?.focus({preventScroll:true});
+ }
+ notice(had?'Закладка удалена':'Добавлено в закладки');break;
+ }
+ case 'back':back();break;
+ case 'learn':learn(i);break;
+ case 'fromTerm':learn(i,0);break;
+ case 'next':if(hist.length)hist.pop();learn(i,0);break;
+ case 'step':{
+ if(i===4){
+ if(!st.done.includes(view.i))st.done.push(view.i);
+ st.last=roll();if(st.last<0)st.last=0;
+ st.steps[view.i]=0;save();buzz(true);view.step=4;paint();
+ }else stepTo(i);
+ break;
+ }
+ case 'tab':view.tab=i;b.parentElement.querySelectorAll('button').forEach(k=>k.setAttribute('aria-pressed',String(k===b)));$('#tabcopy').textContent=lessons[view.i].tabs[i][1];break;
+ case 'pick':{
+ if(view.choice!=null)return;
+ view.choice=i;buzz(i===lessons[view.i].quiz[view.step-2][2]);paint(scrollY);
+ const btn=$('.foot .btn');btn?.focus({preventScroll:true});btn?.scrollIntoView({block:'nearest'});break;
+ }
+ case 'term':openTerm(i);break;
+ case 'photo':{
+ const label=lessons[view.i].alt;
+ present(`<div class="modhead"><h2 id="caption">${label}</h2>${ib('close','x','Закрыть')}</div><div class="pan">${btn('zoom',`<img src="${files[id]}" alt="${label}">`,'zoom','aria-label="Изменить масштаб"')}</div>`,true);break;
+ }
+ case 'zoom':b.classList.toggle('enlarge');break;
+ case 'close':modal.close();break;
+ case 'clear':view.topic=0;view.query='';paint();$('#query').focus();break;
+ case 'begin':begin(id);break;
+ case 'ask':begin('single',i);break;
+ case 'repeatRound':view.order=view.order.filter(j=>st.rates[j]==='again');view.pos=0;view.phase=0;paint();break;
+ case 'reveal':{
+ view.phase++;paint(scrollY);
+ const focus=$('.rehearsal > .btn')||$('.rehearsal .actions');focus?.scrollIntoView({block:'nearest'});break;
+ }
+ case 'rate':st.rates[view.order[view.pos]]=id;save();view.pos++;view.phase=0;paint();break;
+ }
+});
+document.addEventListener('input',ev=>{
+ if(ev.target.id==='query'){view.query=ev.target.value;filterTerms()}
+ if(ev.target.id==='topic'){view.topic=+ev.target.value;filterTerms()}
+ if(['full','phys','math'].includes(ev.target.id))simulate();
+});
+modal.addEventListener('close',()=>{if(!modal.open)modal.replaceChildren();syncBack();if(view.page==='saved')paint(scrollY)});
+modal.addEventListener('click',ev=>{
+ if(ev.target!==modal)return;
+ const r=modal.getBoundingClientRect();
+ if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)modal.close();
+});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!modal.open&&ev.target.tagName!=='INPUT')back()});
+window.addEventListener('pageshow',()=>syncBack());
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{theme();header()});
+theme();paint();initTelegram();
+document.getElementById('tg-js')?.addEventListener('load',initTelegram);
+
+})();</script>
+<!--
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+—-
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+</body>
+</html>
