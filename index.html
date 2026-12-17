@@ -584,7 +584,7 @@ function paint(y=0){
  main.innerHTML=({home,lesson,dict,practice,round,brief,saved})[view.page]();
  if(view.page==='dict')filterTerms();
  if(view.page==='lesson'&&view.step===0&&view.i===4)simulate();
- document.title=(main.querySelector('h1')?.textContent||'Курс')+' · Вершина';
+ document.title=view.page==='home'?'Как устроен сайт «Вершина»':(main.querySelector('h1')?.textContent||'Курс')+' · Вершина';
  main.focus({preventScroll:true});window.scrollTo(0,y);
 }
 function mark(id){
@@ -603,7 +603,7 @@ function home(){
  const next=roll(),n=st.done.length,any=Object.keys(st.steps).length>0;
  const title=next<0?'Повторить курс':any?'Продолжить':'Начать курс';
  return `<section class="cover"><img alt="" class="peaks" src="${files.mountain}" fetchpriority="high"><div class="covertext">
- <h1>Как устроен сайт<br>«Вершина»</h1>
+ <h1>Как устроен сайт <br>«Вершина»</h1>
  <div class="meta">${I('book-open',18)}8 уроков<i></i>${I('clock',17)}20 минут</div>
  ${btn('learn:'+Math.max(next,0),I('play',16)+title,'btn start')}</div></section>
  <div class="columns"><section class="syllabus"><div class="sectiontitle"><h2>Программа курса</h2><div class="meter">${progress(n,8)}<span>${n} из 8</span></div></div>
